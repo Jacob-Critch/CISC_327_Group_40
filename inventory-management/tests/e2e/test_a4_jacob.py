@@ -5,7 +5,7 @@ from playwright.sync_api import expect, sync_playwright
 def test_add_supplier_successful_scenario():
     with sync_playwright() as playwright:
         # SETUP: Prepare browser
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(headless = False)
         page = browser.new_page()
 
         # STEP 1: Open Suppliers page
@@ -42,7 +42,7 @@ def test_add_supplier_successful_scenario():
 def test_excessive_out_transaction_boundary_scenario():
     with sync_playwright() as playwright:
         # SETUP: Prepare browser
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(headless = False)
         page = browser.new_page()
 
         # STEP 1: Open Products page
