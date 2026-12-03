@@ -25,3 +25,7 @@ python -m pytest --cov=app --cov-report=term-missing --cov-report=html
 | RUN VERBOSE COVERAGE-DIRECTED TESTS WITHOUT INPUT CAPTURING |
 
 python -m pytest -v -s --cov=app --cov-report=term-missing --cov-report=html
+
+| Run End-to-End Tests |
+
+python -m pytest tests/e2e -v --headed
