@@ -1,31 +1,28 @@
-
-# Files Ignored by Docker
-
-<!-- Python -->
-__pycahce__/
+# Python
+__pycache__/
 *.pyc
 .pytest_cache/
 
-<!-- Virtual environments -->
-.venv/
+# Virtual environments
+inventory-management/.venv/
 venv/
 
-<!-- Editors -->
+# Editors
 .vscode/
 .idea/
 
-<!-- OS -->
-.DS_store
+# OS
+.DS_Store
 Thumbs.db
 
-<!-- Assignment 3 - Task 4: GitHub Actions -->
+# Assignment 3 - Task 4: GitHub Actions
 htmlcov/
 .coverage
 
-<!-- Development aids -->
+# Development aids
 inventory-management/tests/e2e/developmentAids
 
-<!-- GitHub -->
+# GitHub
 .git/
 .github/
 .gitignore
