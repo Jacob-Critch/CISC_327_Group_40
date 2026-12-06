@@ -9,11 +9,14 @@ from app.models.business_relation_record import Business_Relation_Record
 
 views_bp = Blueprint("views", __name__)
 
-
 @views_bp.route("/")
 def home():
     return render_template("home.html")
 
+@views_bp.route("/reset", methods=["POST"])
+def reset_store():
+    store.reset()
+    return home()
 
 @views_bp.route("/ui/products", methods=["GET", "POST"])
 def products_page():
