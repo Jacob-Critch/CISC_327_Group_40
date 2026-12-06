@@ -44,6 +44,7 @@ app working without a REST client, and calls the same in-memory store.
 
 | Method | Path | Description |
 |---|---|---|
+| POST | `/reset` | Clear current variables |
 | GET | `/products` | List all products |
 | POST | `/products` | Create a product |
 | GET | `/products/<id>` | Get one product |
