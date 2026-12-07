@@ -117,13 +117,7 @@ def test_excessive_out_transaction_boundary_scenario():
         page.get_by_role("button").click()
         locator = page.get_by_role("row").get_by_role("cell")
         page.screenshot(path = "tests/e2e/developmentAids/2.11 - Transactions.png")
-        expect(locator.nth(0)).to_have_text("1")
-        expect(locator.nth(1)).to_have_text("1")
-        expect(locator.nth(2)).to_have_text("-")
-        expect(locator.nth(3)).to_have_text("OUT")
-        quantity = int(locator.nth(4).text_content())
-        assert quantity <= 1
-        expect(locator.nth(5)).to_have_text(date.today().isoformat())
+        expect(locator).to_have_count(0)
 
         # STEP 12: Reopen Products Page
         page.goto("http://127.0.0.1:5000/ui/products")
@@ -132,7 +126,7 @@ def test_excessive_out_transaction_boundary_scenario():
         # STEP 13: Verify Quantity on Hand
         quantityOnHand = int(page.get_by_role("row").get_by_role("cell").nth(4).text_content())
         page.screenshot(path = "tests/e2e/developmentAids/2.13 - Products.png")
-        assert quantityOnHand >= 0
+        assert quantityOnHand == 1
 
         # END: Close browser
         browser.close()
