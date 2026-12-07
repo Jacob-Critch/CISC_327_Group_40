@@ -88,6 +88,7 @@ app working without a REST client, and calls the same in-memory store.
 pytest
 ```
 - E2E Tests
+Ensure the Docker or Flask app is running, then run:
 ```bash
 python -m pytest tests/e2e -v --headed
 ```
