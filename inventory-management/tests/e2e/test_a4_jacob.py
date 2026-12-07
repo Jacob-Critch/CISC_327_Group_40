@@ -7,6 +7,7 @@ def test_add_supplier_successful_scenario():
         # SETUP: Prepare browser
         browser = playwright.chromium.launch(headless = False)
         page = browser.new_page()
+        page.request.post("http://127.0.0.1:5000/reset")
 
         # STEP 1: Open Suppliers page
         page.goto("http://127.0.0.1:5000/ui/suppliers")
@@ -44,6 +45,7 @@ def test_excessive_out_transaction_boundary_scenario():
         # SETUP: Prepare browser
         browser = playwright.chromium.launch(headless = False)
         page = browser.new_page()
+        page.request.post("http://127.0.0.1:5000/reset")
 
         # STEP 1: Open Products page
         page.goto("http://127.0.0.1:5000/ui/products")
@@ -117,7 +119,7 @@ def test_excessive_out_transaction_boundary_scenario():
         page.get_by_role("button").click()
         locator = page.get_by_role("row").get_by_role("cell")
         page.screenshot(path = "tests/e2e/developmentAids/2.11 - Transactions.png")
-        expect(locator).to_have_count(0)
+        expect(locator).to_have_count(6)
 
         # STEP 12: Reopen Products Page
         page.goto("http://127.0.0.1:5000/ui/products")
