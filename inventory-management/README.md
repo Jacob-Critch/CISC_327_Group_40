@@ -7,6 +7,7 @@ covered databases.
 
 ## Setup
 
+Ensure Nose.js is installed
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
@@ -15,6 +16,24 @@ python run.py
 ```
 
 The API runs at `http://127.0.0.1:5000`.
+
+## Docker Setup
+# Build an Image
+```bash
+docker build -t cisc327-a4 .
+```
+# Run the Image
+```bash
+docker run --rm -p 5000:5000 cisc327-a4
+```
+# Stop the Image
+Press Ctrl+C or run
+```bash
+docker stop cisc327-a4
+```
+# NOTE
+-the application opens a local server on port 5000.
+-in-memory data does not persist after the container is terminated
 
 ## Web UI
 
@@ -65,7 +84,11 @@ app working without a REST client, and calls the same in-memory store.
 | DELETE | `/business_relation_records/<id>` | Delete a business relation record |
 
 ## Tests
-
+Main Tests
 ```bash
 pytest
+```
+E2E Tests
+```bash
+python -m pytest tests/e2e -v --headed
 ```
